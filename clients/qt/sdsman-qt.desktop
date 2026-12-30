@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SDS Manager
+GenericName=System Deployment Services Manager
+Comment=Manage a System Deployment Services server
+Exec=sdsman-qt
+Icon=sdsman-qt
+Terminal=false
+Categories=Qt;KDE;System;Network;
+Keywords=SDS;WDS;PXE;deployment;Windows;
+StartupWMClass=sdsman-qt
