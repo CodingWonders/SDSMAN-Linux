@@ -428,6 +428,7 @@ void Shell::buildMain() {
     Widget bar = ui::menuBar(mainForm_);
     XtVaSetValues(bar, XmNtopAttachment, XmATTACH_FORM, XmNleftAttachment, XmATTACH_FORM, XmNrightAttachment, XmATTACH_FORM, nullptr);
     buildMenus(bar);
+    XtManageChild(bar); // not before it has its menus: Help would stay at the left when the window is made again
     Widget header = header_ = ui::make(xmFormWidgetClass, mainForm_, ui::Args()(XmNtopAttachment, XmATTACH_WIDGET)(XmNtopWidget, bar)(XmNleftAttachment, XmATTACH_FORM)(XmNrightAttachment, XmATTACH_FORM));
     account_ = ui::button(header, " ", {});
     XtVaSetValues(account_, XmNleftAttachment, XmATTACH_NONE, XmNrightAttachment, XmATTACH_FORM, XmNtopAttachment, XmATTACH_FORM, XmNbottomAttachment, XmATTACH_FORM, XmNrightOffset, 8, XmNtopOffset, 4, XmNbottomOffset, 4, nullptr);

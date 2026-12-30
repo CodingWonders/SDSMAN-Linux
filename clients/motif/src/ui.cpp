@@ -1110,9 +1110,7 @@ void Table::scrollToEnd() {
 // ---------------------------------------------------------------- Menus
 Widget menuBar(Widget parent) {
     Args a;
-    Widget w = XmCreateMenuBar(parent, const_cast<char *>("menuBar"), a.list.data(), 0);
-    XtManageChild(w);
-    return w;
+    return XmCreateMenuBar(parent, const_cast<char *>("menuBar"), a.list.data(), 0);
 }
 namespace {
 Args menuText(const Text &s) { return Args()(XmNlabelString, s.s)(XmNfontList, fontList(Font::Menu))(XmNrenderTable, fontList(Font::Menu)); }
