@@ -45,7 +45,7 @@ void read(const QString &path, Texts &texts)
         }
         const qsizetype equals = line.indexOf(u'=');
         if (equals > 0 && !line.startsWith(u';'))
-            texts.insert(section + line.first(equals), decode(line.sliced(equals + 1).toString()));
+            texts.insert(section + line.first(equals).toString(), decode(line.sliced(equals + 1).toString()));
     }
 }
 

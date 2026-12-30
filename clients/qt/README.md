@@ -6,7 +6,7 @@ It does over the REST interface of the server what the Windows program does: ima
 
 ## Build
 
-It needs a C++20 compiler, CMake 3.20 and Qt 6.7 or later. Two things are optional: the Kerberos library, and the Breeze icons of KDE Frameworks 6 for desktops that do not have them. On Debian and Ubuntu:
+It needs a C++20 compiler, CMake 3.20 and Qt 6.8 or later. Two things are optional: the Kerberos library, and the Breeze icons of KDE Frameworks 6 for desktops that do not have them. On Debian and Ubuntu:
 
 ```sh
 sudo apt install build-essential cmake pkg-config qt6-base-dev qt6-svg-plugins qt6-translations-l10n libkrb5-dev libkf6breezeicons-dev

@@ -7,7 +7,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 include(GNUInstallDirs)
-find_package(Qt6 6.7 REQUIRED COMPONENTS Core DBus Gui Network Widgets)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core DBus Gui Network Widgets)
 
 # Optional: without Kerberos there is no sign-in with a ticket, and without the icons of Breeze
 # the program needs an icon theme of the desktop.
