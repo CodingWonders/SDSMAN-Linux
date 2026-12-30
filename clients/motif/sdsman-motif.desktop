@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SDS Manager (Motif)
+Comment=Manage a DISMTools System Deployment Services server
+Exec=sdsman-motif
+Icon=network-server
+Categories=System;Network;
+Terminal=false
