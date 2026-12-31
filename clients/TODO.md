@@ -4,9 +4,9 @@ Changes that one client already has and the others should get.
 
 | Change | Motif | GTK | Qt |
 | --- | --- | --- | --- |
-| Option to delete the driver packages of a driver group with it | done | open | done |
-| Driver packs with empty files | done | to check | done |
-| Time of the idle lock only in the preferences (`idleLockMinutes`), not in the menus | done | to check | done |
+| Option to delete the driver packages of a driver group with it | done | done | done |
+| Driver packs with empty files | done | done | done |
+| Time of the idle lock only in the preferences (`idleLockMinutes`), not in the menus | done | done | done |
 
 ## Deleting the driver packages with their driver group
 
