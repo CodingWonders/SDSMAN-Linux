@@ -541,7 +541,9 @@ public:
         co_return !findNamed(groups, group_).isNull();
     }
     Task<> loadImages() {
-        items = co_await wait(api->get("api/images" + query({{"group", group_}})));
+        // GCC 14 crashes when a list with a member in it is part of a co_await.
+        const std::string path = "api/images" + query({{"group", group_}});
+        items = co_await wait(api->get(path));
         std::vector<ui::Row> rows;
         for (auto &i : items.items()) {
             Strings state{i.flag("enabled") ? TR("Enabled.Label") : TR("Disabled.Label"), describeValue("ImageStatus", i.str("status"))};
@@ -864,7 +866,9 @@ public:
     }
     Task<> load() override { search_ = trim(ui::textOf(text_)); co_await wait(loadLive()); }
     Task<> loadLive() override {
-        items = co_await wait(api->get("api/computers" + query({{"search", search_}})));
+        // GCC 14 crashes when a list with a member in it is part of a co_await.
+        const std::string path = "api/computers" + query({{"search", search_}});
+        items = co_await wait(api->get(path));
         std::vector<ui::Row> rows;
         for (auto &c : items.items()) {
             std::string sync = c.str("directorySync"), domain = c.flag("joinDomain") ? (c.has("domain") ? c.str("domain") : TR("Default.Label")) : TR("NoJoin.Label");
@@ -935,7 +939,9 @@ public:
         ui::enable(reject_, any);
     }
     Task<> load() override {
-        items = co_await wait(api->get("api/pending-devices" + query({{"status", filter_.value()}})));
+        // GCC 14 crashes when a list with a member in it is part of a co_await.
+        const std::string path = "api/pending-devices" + query({{"status", filter_.value()}});
+        items = co_await wait(api->get(path));
         std::vector<ui::Row> rows;
         for (auto &d : items.items()) {
             std::string s = d.str("status"), decided;
