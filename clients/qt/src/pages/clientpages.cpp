@@ -91,7 +91,9 @@ Task<> ComputersPage::load()
 
 Task<> ComputersPage::loadLive()
 {
-    co_await loadRows(m_computers, u"api/computers"_s + Api::query({{"search", m_query}}));
+    // GCC 14 crashes when a list with a member in it is part of a co_await.
+    const QString path = u"api/computers"_s + Api::query({{"search", m_query}});
+    co_await loadRows(m_computers, path);
 }
 
 Task<> ComputersPage::showProperties(bool unattend)

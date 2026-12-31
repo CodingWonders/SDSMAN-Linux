@@ -295,7 +295,9 @@ private:
             co_await m_api.post(u"api/image-groups"_s, m_newGroup->toJson());
             m_createdGroup = group;
         }
-        job = co_await m_api.post("api/image-groups/"_L1 + Api::seg(group) + "/images"_L1 + Api::query({{"uploadId", m_uploadId}}), request);
+        // GCC 14 crashes when a list with a member in it is part of a co_await.
+        const QString path = "api/image-groups/"_L1 + Api::seg(group) + "/images"_L1 + Api::query({{"uploadId", m_uploadId}});
+        job = co_await m_api.post(path, request);
         m_uploads.remove(m_uploadId);
     }
 

@@ -147,7 +147,7 @@ Task<> shot(QString name)
         co_return;
     }
     checkFit(name);
-    window->grab().save(u"%1/%2-%3.png"_s.arg(output).arg(++pictures, 3, 10, u'0').arg(name));
+    window->grab().save(u"%1/%2-%3.png"_s.arg(output).arg(QString::number(++pictures).rightJustified(3, u'0')).arg(name));
 }
 
 /// Waits for something that takes a moment.

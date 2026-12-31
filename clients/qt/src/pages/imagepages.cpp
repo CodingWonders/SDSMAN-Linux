@@ -188,7 +188,9 @@ bool ImagesPage::groupExists() const
 
 Task<> ImagesPage::loadImages()
 {
-    co_await loadRows(m_images, u"api/images"_s + Api::query({{"group", m_group}}));
+    // GCC 14 crashes when a list with a member in it is part of a co_await.
+    const QString path = u"api/images"_s + Api::query({{"group", m_group}});
+    co_await loadRows(m_images, path);
 }
 
 Task<> ImagesPage::load()

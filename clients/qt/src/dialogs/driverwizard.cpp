@@ -265,7 +265,9 @@ private:
                            {u"architectures"_s, m_all->isChecked() ? QJsonValue(QJsonValue::Null) : QJsonValue(toArray(architectures()))},
                            {u"driverGroups"_s, toArray(groups)},
                            {u"enabled"_s, m_enabled->isChecked()}};
-        job = co_await m_api.post(u"api/drivers/import"_s + Api::query({{"uploadId", m_from.uploadId}}), request);
+        // GCC 14 crashes when a list with a member in it is part of a co_await.
+        const QString path = u"api/drivers/import"_s + Api::query({{"uploadId", m_from.uploadId}});
+        job = co_await m_api.post(path, request);
         m_uploads.remove(m_from.uploadId);
     }
 
