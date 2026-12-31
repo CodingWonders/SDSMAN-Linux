@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/net/codingwonders/SdsManager">
+    <file>language/de-DE.ini</file>
+    <file>language/en-US.ini</file>
+    <file>language/es-ES.ini</file>
+    <file>language/fr-FR.ini</file>
+    <file>language/hu-HU.ini</file>
+    <file>language/it-IT.ini</file>
+    <file>language/pt-PT.ini</file>
+    <file>language/tr-TR.ini</file>
+    <file>language/zh-CN.ini</file>
+    <file>language/gtk.ini</file>
+    <file alias="style.css">data/style.css</file>
+    <file alias="icons/256x256/apps/net.codingwonders.SdsManager.png">data/icons/net.codingwonders.SdsManager.png</file>
+  </gresource>
+</gresources>

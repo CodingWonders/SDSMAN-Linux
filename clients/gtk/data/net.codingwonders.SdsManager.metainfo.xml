@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.codingwonders.SdsManager</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>SDS Manager</name>
+  <summary>Manage a System Deployment Services server</summary>
+  <description>
+    <p>Manages the System Deployment Services server of DISMTools: install images, drivers, computers, pending devices, multicast transmissions, jobs and settings.</p>
+  </description>
+  <launchable type="desktop-id">net.codingwonders.SdsManager.desktop</launchable>
+  <developer id="net.codingwonders"><name>CodingWonders</name></developer>
+  <url type="homepage">https://github.com/CodingWonders/SDSMAN</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0.0" date="2026-12-31"/></releases>
+</component>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SDS Manager
+GenericName=System Deployment Services Manager
+Comment=Manage a System Deployment Services server
+Exec=sdsman-gtk
+Icon=net.codingwonders.SdsManager
+Terminal=false
+Categories=GNOME;GTK;System;
+Keywords=SDS;WDS;PXE;deployment;Windows;
+StartupNotify=true
